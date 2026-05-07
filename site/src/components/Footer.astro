@@ -1,0 +1,46 @@
+---
+import { SITE } from '../lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-line bg-page-alt mt-24">
+  <div class="max-w-[1240px] mx-auto px-5 py-14 grid md:grid-cols-12 gap-10 text-[13px]">
+    <div class="md:col-span-5">
+      <p class="font-display text-[18px] mb-3" style="font-weight: 500;">Kos<span class="text-amber">.</span>Renovate</p>
+      <p class="text-graphite-soft leading-[1.65] max-w-[40ch]">
+        Independent renovation price index for Malaysia. Built and maintained by {SITE.author.name}, ex-QS.
+        Numbers refreshed quarterly using real itemised quotes from Klang Valley sites.
+      </p>
+      <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-graphite-muted mt-5">
+        Methodology — disclosed on every page
+      </p>
+    </div>
+
+    <div class="md:col-span-3">
+      <p class="eyebrow mb-4">Index</p>
+      <ul class="space-y-2 text-graphite-soft">
+        <li><a href="/cost/" class="hover:text-graphite">Cost by house type</a></li>
+        <li><a href="/dapur/" class="hover:text-graphite">Kitchen prices</a></li>
+        <li><a href="/bilik-air/" class="hover:text-graphite">Bathroom prices</a></li>
+        <li><a href="/loan/" class="hover:text-graphite">Renovation loan</a></li>
+        <li><a href="/hidden-costs/" class="hover:text-graphite">Hidden costs</a></li>
+      </ul>
+    </div>
+
+    <div class="md:col-span-4">
+      <p class="eyebrow mb-4">Notes</p>
+      <ul class="space-y-2 text-graphite-soft">
+        <li><a href="/about/" class="hover:text-graphite">Methodology &amp; about</a></li>
+        <li><a href="/calculator/" class="hover:text-graphite">Cost calculator (free)</a></li>
+        <li><a href="/contact/" class="hover:text-graphite">Send a quote, correct an entry</a></li>
+        <li><a href="/rss.xml" class="hover:text-graphite">RSS</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="max-w-[1240px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.1em] text-graphite-muted">
+      <span>© {year} — {SITE.name}</span>
+      <span>Estimates ± 15% · Verify with site visit</span>
+    </div>
+  </div>
+</footer>

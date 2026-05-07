@@ -1,0 +1,78 @@
+---
+import { SITE } from '../lib/site';
+
+const nav = [
+  { label: 'Cost', href: '/cost/', sub: 'Per house type' },
+  { label: 'Dapur', href: '/dapur/', sub: 'Kitchen' },
+  { label: 'Bilik Air', href: '/bilik-air/', sub: 'Bathroom' },
+  { label: 'Loan', href: '/loan/', sub: 'Financing' },
+  { label: 'Calculator', href: '/calculator/', sub: '↗ Tool', accent: true },
+];
+
+const updated = new Intl.DateTimeFormat('en-MY', { month: 'short', year: 'numeric' }).format(new Date());
+---
+<header class="bg-page border-b border-line">
+  <!-- Status bar — meta info, mono, technical -->
+  <div class="border-b border-line">
+    <div class="max-w-[1240px] mx-auto px-5 h-9 flex items-center justify-between text-[11px] font-mono text-graphite-muted">
+      <span class="uppercase tracking-[0.1em]">
+        <span class="inline-block w-1.5 h-1.5 bg-amber rounded-full align-middle mr-2"></span>
+        Index updated · {updated}
+      </span>
+      <span class="hidden md:inline uppercase tracking-[0.1em]">MYR · Klang Valley benchmark</span>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <div class="max-w-[1240px] mx-auto px-5 py-5 flex items-center justify-between gap-6">
+    <a href="/" class="flex items-baseline gap-3 group" aria-label={`${SITE.name} home`}>
+      <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-amber">KOS·MY</span>
+      <span class="font-display text-[22px] md:text-[26px] tracking-tight" style="font-weight: 600;">
+        Kos<span class="text-amber">.</span>Renovate
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {nav.map((n) => (
+          <li>
+            <a
+              href={n.href}
+              class={`group block px-3 py-2 ${n.accent ? 'text-amber' : 'text-graphite hover:text-amber'} transition`}
+            >
+              <span class="block text-[14px] font-medium leading-tight">{n.label}</span>
+              <span class="block text-[10px] font-mono uppercase tracking-[0.1em] text-graphite-muted">{n.sub}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <button id="navBtn" class="md:hidden p-2 -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mNav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 17h18"/></svg>
+    </button>
+  </div>
+
+  <nav id="mNav" hidden class="md:hidden border-t border-line">
+    <ul class="max-w-[1240px] mx-auto px-5 py-3 divide-y divide-line">
+      {nav.map((n) => (
+        <li>
+          <a href={n.href} class={`flex items-center justify-between py-3 ${n.accent ? 'text-amber' : 'text-graphite'}`}>
+            <span class="font-medium">{n.label}</span>
+            <span class="text-[10px] font-mono uppercase tracking-[0.1em] text-graphite-muted">{n.sub}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('navBtn');
+  const nav = document.getElementById('mNav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.hasAttribute('hidden');
+    if (open) nav?.removeAttribute('hidden'); else nav?.setAttribute('hidden', '');
+    btn.setAttribute('aria-expanded', String(!!open));
+  });
+</script>

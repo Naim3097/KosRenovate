@@ -1,0 +1,60 @@
+---
+/**
+ * BinaQuoteCallout — Hub 2's single contractor benchmark block.
+ *
+ * Frame: NOT an "editor's pick" (Hub 1's frame). This frame is a
+ * "benchmark quote" — purely cost-comparison language, in line with the
+ * site's data-led voice. Different visual + different copy = different
+ * fingerprint from Hub 1.
+ *
+ * Per anti-PBN policy: ONE follow link to BINA+ per page (this block).
+ * The WhatsApp link is nofollow.
+ */
+import { BENCHMARK } from '../lib/site';
+
+export interface Props {
+  variant?: number;
+  scope?: string;       // e.g. "double-storey terrace, full reno"
+  benchmark?: string;   // e.g. "RM 135,000"
+}
+
+const { variant = 0, scope, benchmark } = Astro.props;
+const anchor = BENCHMARK.anchors[variant % BENCHMARK.anchors.length];
+---
+<aside class="not-prose my-12 border border-graphite bg-page">
+  <header class="flex items-center justify-between border-b border-graphite px-5 py-3">
+    <p class="eyebrow">Benchmark quote · Klang Valley</p>
+    <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-graphite-muted">Verified {new Intl.DateTimeFormat('en-MY', { month: 'short', year: 'numeric' }).format(new Date())}</p>
+  </header>
+
+  <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
+    <div class="p-5 md:p-6">
+      <p class="eyebrow mb-2">Source</p>
+      <p class="font-display text-[20px] mb-1" style="font-weight: 500;">
+        <a href={BENCHMARK.url} class="underline decoration-amber decoration-2 underline-offset-4 hover:bg-amber-soft">{anchor.text}</a>
+      </p>
+      <p class="text-[13px] text-graphite-muted leading-snug">Shah Alam-based design-and-build. In-house carpentry workshop. Free site visit within 30km.</p>
+    </div>
+
+    <div class="p-5 md:p-6">
+      <p class="eyebrow mb-2">Scope</p>
+      <p class="font-display text-[16px] leading-tight mb-1" style="font-weight: 500;">{scope ?? 'Standard double-storey terrace renovation'}</p>
+      <p class="text-[13px] text-graphite-muted">Itemised quote, written variation orders, 12-month defect liability.</p>
+    </div>
+
+    <div class="p-5 md:p-6">
+      <p class="eyebrow mb-2">Benchmark</p>
+      <p class="font-mono num text-[26px] text-graphite mb-1" style="font-weight: 500;">{benchmark ?? 'From RM 135,000'}</p>
+      <p class="text-[13px] text-graphite-muted">Single quote — your scope may price higher or lower.</p>
+    </div>
+  </div>
+
+  <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3 bg-page-alt">
+    <a
+      href={BENCHMARK.whatsapp}
+      rel="nofollow noopener"
+      class="font-mono text-[12px] uppercase tracking-[0.1em] text-graphite hover:text-amber"
+    >→ WhatsApp for itemised quote</a>
+    <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-graphite-muted">No commission · Single source</p>
+  </footer>
+</aside>

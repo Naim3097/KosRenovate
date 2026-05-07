@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+<BaseLayout
+  title="About — Kos Renovate"
+  description="A renovation cost index for Malaysia, written by a quantity surveyor. Methodology, who I am, and what this site won't do."
+>
+  <section class="border-b border-graphite">
+    <div class="max-w-[1240px] mx-auto px-5 py-14 md:py-20 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-8">
+        <p class="eyebrow mb-4">About · Methodology</p>
+        <h1 class="font-display text-[40px] md:text-[58px] leading-[1.05] tracking-tight" style="font-weight: 600;">
+          A price index, not a content site.
+        </h1>
+        <p class="mt-6 text-[17px] text-graphite-soft leading-[1.6] max-w-[60ch]">
+          Most renovation "guides" online are written by people who have never priced a renovation. They google a number, paste it in, and run.
+          This site is the opposite. Slow, specific, with the math shown. If you find an entry that's wrong, send me the quote — I'll fix it.
+        </p>
+      </div>
+      <aside class="md:col-span-4 md:border-l md:border-line md:pl-8 font-mono text-[12px] uppercase tracking-[0.1em]">
+        <dl class="space-y-3">
+          <div class="flex justify-between border-b border-line pb-2"><dt class="text-graphite-muted">Editor</dt><dd>{SITE.author.name}</dd></div>
+          <div class="flex justify-between border-b border-line pb-2"><dt class="text-graphite-muted">Background</dt><dd>QS · 8 yrs</dd></div>
+          <div class="flex justify-between border-b border-line pb-2"><dt class="text-graphite-muted">Started</dt><dd>2025</dd></div>
+          <div class="flex justify-between"><dt class="text-graphite-muted">Refresh</dt><dd class="text-amber">Quarterly</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="max-w-[1240px] mx-auto px-5 py-14 grid md:grid-cols-12 gap-10">
+      <aside class="md:col-span-3">
+        <p class="eyebrow">§ 01 — Why this</p>
+      </aside>
+      <div class="md:col-span-7 cost-article">
+        <p>
+          I worked as a quantity surveyor for a Subang-based design-and-build outfit from 2017 to 2024. My job was to take a contractor's scribble of a quote, break it into 60–90 line items, and tell the client where the markup was hiding.
+        </p>
+        <p>
+          The thing I noticed: the same client would have called eight people before me, googled "kos renovate rumah teres" sixteen times, and still arrived with completely wrong expectations. Not because they were lazy — because the information online was bad. Stock photos, round numbers, no methodology. So this is the version of that information that's actually useful.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="max-w-[1240px] mx-auto px-5 py-14 grid md:grid-cols-12 gap-10">
+      <aside class="md:col-span-3">
+        <p class="eyebrow">§ 02 — How prices come in</p>
+      </aside>
+      <div class="md:col-span-7 cost-article">
+        <p>
+          Each price band on this site is built from at least three real itemised quotes for a comparable scope, collected during the past 90 days, in the Klang Valley. Where I have access to bank renovation loan disbursement records (anonymised), I cross-check.
+        </p>
+        <p>
+          When the spread between contractors is wider than ±15%, I split the band into "budget" and "premium" instead of averaging — averages hide more than they reveal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="max-w-[1240px] mx-auto px-5 py-14 grid md:grid-cols-12 gap-10">
+      <aside class="md:col-span-3">
+        <p class="eyebrow">§ 03 — What this site won't do</p>
+      </aside>
+      <div class="md:col-span-7 cost-article">
+        <ul>
+          <li>No "top 10 contractor" lists with affiliate kickbacks.</li>
+          <li>No email gate before showing you the calculator.</li>
+          <li>No price band invented on a Sunday afternoon to fill an article.</li>
+          <li>No paid placements dressed up as recommendations.</li>
+          <li>No emojis in headings, ever.</li>
+        </ul>
+        <p>
+          Where I do recommend a specific contractor (a Shah Alam design-and-build firm called <a href="https://binaplus.my/" class="underline decoration-amber decoration-2 underline-offset-4">BINA+</a>), it's because I've sat in their office, read their quote templates, and watched their workshop. They don't pay me. If they ever start, this paragraph will say so.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-graphite text-page">
+    <div class="max-w-[1240px] mx-auto px-5 py-16 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-amber mb-4">Editor card</p>
+        <div class="border-2 border-amber p-6 max-w-sm">
+          <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-amber mb-3">ID · 001</p>
+          <p class="font-display text-[28px]" style="font-weight: 500;">{SITE.author.name}</p>
+          <p class="text-[13px] text-page/70 mt-1">{SITE.author.role}</p>
+          <hr class="border-amber/40 my-4" />
+          <p class="font-mono text-[11px] text-page/60 leading-relaxed">{SITE.author.bio}</p>
+        </div>
+      </div>
+      <div class="md:col-span-7 text-[15px] text-page/80 leading-[1.7]">
+        <p>
+          Send corrections, send better quotes, send the worst contractor stories you've ever heard.
+          I read every email. The good ones become entries.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          <a href="/contact/" class="font-mono text-[12px] uppercase tracking-[0.14em] border-b border-amber text-amber pb-1 hover:bg-amber hover:text-graphite px-1">→ Contact</a>
+          <a href={SITE.author.linkedin} rel="nofollow noopener" class="font-mono text-[12px] uppercase tracking-[0.14em] text-page/70 border-b border-page/30 pb-1 hover:text-page hover:border-page">→ LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

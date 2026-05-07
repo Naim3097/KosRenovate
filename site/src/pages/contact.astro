@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+<BaseLayout
+  title="Contact — Kos Renovate"
+  description="Send a quote, correct an entry, or suggest a topic. Real human reads every email."
+>
+  <section class="max-w-[1240px] mx-auto px-5 py-14 md:py-20 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-7">
+      <p class="eyebrow mb-4">Contact · Open inbox</p>
+      <h1 class="font-display text-[40px] md:text-[56px] leading-[1.05] tracking-tight" style="font-weight: 600;">
+        Send a quote. <span class="text-amber">Correct an entry.</span>
+      </h1>
+      <p class="mt-6 text-[16.5px] text-graphite-soft leading-[1.6] max-w-[55ch]">
+        Best way to make this site better is to send me a real quote (yours or one you've seen). I'll anonymise it and use it to update the index. If something here is wrong, please tell me — quickly.
+      </p>
+    </div>
+    <aside class="md:col-span-5 md:border-l md:border-line md:pl-8 space-y-6">
+      <div>
+        <p class="eyebrow mb-2">Email</p>
+        <a href="mailto:hafiz@kosrenovate.my" class="font-mono text-[18px] text-graphite border-b-2 border-amber hover:bg-amber-soft">hafiz@kosrenovate.my</a>
+      </div>
+      <div>
+        <p class="eyebrow mb-2">Instagram</p>
+        <a href={SITE.social.instagram} rel="nofollow noopener" class="font-mono text-[18px] text-graphite border-b-2 border-amber hover:bg-amber-soft">@kosrenovate</a>
+      </div>
+      <div>
+        <p class="eyebrow mb-2">Response</p>
+        <p class="text-[14px] text-graphite-soft">Usually within 48 hours. Slower on weekends because of, you know, weekends.</p>
+      </div>
+    </aside>
+  </section>
+</BaseLayout>

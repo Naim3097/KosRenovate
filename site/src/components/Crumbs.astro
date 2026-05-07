@@ -1,0 +1,16 @@
+---
+export interface Props {
+  items: Array<{ name: string; href?: string }>;
+}
+const { items } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class="font-mono text-[11px] uppercase tracking-[0.1em] text-graphite-muted">
+  {items.map((it, i) => (
+    <>
+      {i > 0 && <span class="mx-2 text-amber">/</span>}
+      {it.href && i < items.length - 1
+        ? <a href={it.href} class="hover:text-graphite">{it.name}</a>
+        : <span class={i === items.length - 1 ? 'text-graphite' : ''}>{it.name}</span>}
+    </>
+  ))}
+</nav>

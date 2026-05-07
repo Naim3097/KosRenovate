@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="404 — Halaman tidak dijumpai" description="Page not found." noindex={true}>
+  <section class="max-w-[1240px] mx-auto px-5 py-24 md:py-32 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-8">
+      <p class="font-mono text-[12px] uppercase tracking-[0.14em] text-amber mb-3">Status · 404</p>
+      <h1 class="font-display text-[56px] md:text-[88px] leading-[0.95] tracking-tight" style="font-weight: 600;">
+        Halaman ini <span class="text-amber">tiada</span> dalam index kami.
+      </h1>
+      <p class="mt-6 text-[17px] text-graphite-soft max-w-[55ch] leading-[1.6]">
+        Mungkin URL salah, atau halaman dah dipindahkan. Cuba balik ke index utama, atau guna calculator untuk anggar kos renovate anda.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="/" class="bg-graphite text-page px-5 py-3 hover:bg-amber hover:text-graphite font-mono text-[12px] uppercase tracking-[0.14em] transition">→ Index utama</a>
+        <a href="/calculator/" class="border border-graphite px-5 py-3 hover:bg-amber-soft font-mono text-[12px] uppercase tracking-[0.14em] transition">→ Calculator</a>
+      </div>
+    </div>
+    <aside class="md:col-span-4 md:border-l md:border-line md:pl-8">
+      <p class="eyebrow mb-3">Quick jumps</p>
+      <ul class="space-y-2 text-[14px]">
+        <li><a href="/cost/" class="border-b border-line hover:border-amber pb-0.5">Cost by house type</a></li>
+        <li><a href="/dapur/" class="border-b border-line hover:border-amber pb-0.5">Kitchen prices</a></li>
+        <li><a href="/bilik-air/" class="border-b border-line hover:border-amber pb-0.5">Bathroom prices</a></li>
+        <li><a href="/loan/" class="border-b border-line hover:border-amber pb-0.5">Loan</a></li>
+        <li><a href="/about/" class="border-b border-line hover:border-amber pb-0.5">About</a></li>
+      </ul>
+    </aside>
+  </section>
+</BaseLayout>

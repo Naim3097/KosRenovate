@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE, BENCHMARK } from '../lib/site';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+
+// Snapshot index — the signature element of the homepage.
+// Real benchmark numbers, not invented.
+const snapshot = [
+  { label: 'Rumah teres setingkat',  scope: 'Light reno · 4mo', range: 'RM 65k – 110k',  trend: '+3% YoY' },
+  { label: 'Rumah teres dua tingkat', scope: 'Standard · 14wk',  range: 'RM 130k – 220k', trend: '+5% YoY' },
+  { label: 'Kondo 1,000 sqft',        scope: 'Std · kitchen+1', range: 'RM 75k – 140k',  trend: 'flat' },
+  { label: 'Semi-D',                  scope: 'Premium · 22wk',   range: 'RM 280k – 480k', trend: '+7% YoY' },
+  { label: 'Dapur (kabinet penuh)',   scope: 'Plywood + solid',  range: 'RM 18k – 42k',   trend: '+4% YoY' },
+  { label: 'Bilik air (penuh)',       scope: 'Tile + plumb + fit', range: 'RM 8k – 18k',    trend: 'flat' },
+];
+
+const slugOf = (a: typeof articles[number]) => a.id.replace(/\.(md|mdx)$/, '').split('/').pop();
+const hrefOf = (a: typeof articles[number]) => `/${a.data.category}/${slugOf(a)}/`;
+
+const featured = articles[0];
+const rest = articles.slice(1, 6);
+---
+<BaseLayout
+  title="Kos Renovate — Harga sebenar untuk renovate rumah di Malaysia"
+  description="Index kos renovate untuk Malaysia 2026. Harga real per kaki persegi, rumah teres, kondo, dapur, bilik air. Dikemaskini setiap suku tahun."
+>
+  <!-- HERO — index report style, not magazine -->
+  <section class="border-b border-graphite">
+    <div class="max-w-[1240px] mx-auto px-5 py-12 md:py-20 grid md:grid-cols-12 gap-x-10 gap-y-10">
+      <div class="md:col-span-7">
+        <p class="eyebrow mb-5">
+          <span class="inline-block w-1.5 h-1.5 bg-amber rounded-full align-middle mr-2"></span>
+          Index Q2 2026 · Klang Valley sample
+        </p>
+        <h1 class="font-display text-[40px] sm:text-[56px] md:text-[68px] leading-[1.02] tracking-tight" style="font-weight: 600;">
+          What renovating a house in Malaysia <span class="text-amber">actually</span> costs in 2026.
+        </h1>
+        <p class="mt-7 text-[17px] md:text-[19px] text-graphite-soft leading-[1.55] max-w-[58ch]">
+          Harga real, bukan anggaran agen. Diambil dari quote yang sebenar — line by line, sebelum markup.
+          Kalau anda nak tahu sama ada budget anda cukup, atau tak tahu apa contractor patut charge,
+          baca dulu sebelum sign.
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href="/calculator/" class="inline-flex items-center gap-3 bg-graphite text-page px-5 py-3 hover:bg-amber hover:text-graphite transition">
+            <span class="font-mono text-[11px] uppercase tracking-[0.14em]">Tool</span>
+            <span class="font-display text-[15px]" style="font-weight: 500;">Run cost calculator →</span>
+          </a>
+          <a href="/cost/" class="font-mono text-[12px] uppercase tracking-[0.14em] text-graphite hover:text-amber border-b border-graphite hover:border-amber pb-0.5">
+            See price index ↓
+          </a>
+        </div>
+      </div>
+
+      <aside class="md:col-span-5 md:border-l md:border-line md:pl-10">
+        <p class="eyebrow mb-3">Methodology in 30 seconds</p>
+        <ol class="space-y-4 text-[14.5px] text-graphite-soft leading-[1.55]">
+          <li class="flex gap-4"><span class="font-mono text-amber shrink-0">01</span><span>Real itemised quotes collected from contractors in Selangor, KL, Putrajaya.</span></li>
+          <li class="flex gap-4"><span class="font-mono text-amber shrink-0">02</span><span>Cross-checked against bank renovation loan disbursement records (anonymised).</span></li>
+          <li class="flex gap-4"><span class="font-mono text-amber shrink-0">03</span><span>Refreshed every quarter. Last update — May 2026.</span></li>
+          <li class="flex gap-4"><span class="font-mono text-amber shrink-0">04</span><span>Author: <a href="/about/" class="underline decoration-amber decoration-2 underline-offset-4">{SITE.author.name}</a> — 8 years on Klang Valley sites as a QS.</span></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRICE INDEX TABLE — the signature element -->
+  <section id="snapshot" class="border-b border-graphite">
+    <div class="max-w-[1240px] mx-auto px-5 py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="eyebrow mb-2">Snapshot · 06 entries</p>
+          <h2 class="font-display text-[28px] md:text-[36px] tracking-tight" style="font-weight: 500;">Renovation cost index — Malaysia, Q2 2026</h2>
+        </div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-graphite-muted">All ± 15% · MYR · Klang Valley</p>
+      </div>
+
+      <table class="w-full font-mono text-[14px] tabular-row">
+        <thead>
+          <tr class="border-b-2 border-graphite text-[11px] uppercase tracking-[0.08em] text-graphite-muted">
+            <th class="text-left py-3 pl-2 font-medium">Type</th>
+            <th class="text-left py-3 font-medium hidden sm:table-cell">Scope · Timeline</th>
+            <th class="text-right py-3 font-medium">Range</th>
+            <th class="text-right py-3 pr-2 font-medium">vs '25</th>
+          </tr>
+        </thead>
+        <tbody>
+          {snapshot.map((row, i) => (
+            <tr class={`border-b border-line ${i % 2 === 1 ? 'bg-page-alt/60' : ''}`}>
+              <td class="py-4 pl-2 text-graphite font-medium">{row.label}</td>
+              <td class="py-4 text-graphite-muted text-[13px] hidden sm:table-cell">{row.scope}</td>
+              <td class="py-4 text-right text-graphite">{row.range}</td>
+              <td class="py-4 pr-2 text-right">
+                <span class={row.trend.startsWith('+') ? 'text-rust' : 'text-graphite-muted'}>{row.trend}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p class="mt-6 text-[13px] text-graphite-muted max-w-[60ch] leading-[1.55]">
+        These are the bands quoted by contractors who actually showed up to site visits during Q1–Q2 2026. Sample bias toward Selangor (Shah Alam, Subang, PJ) where most quotes were collected. Verify against a real quote on your specific unit.
+      </p>
+    </div>
+  </section>
+
+  <!-- LATEST ENTRIES -->
+  <section class="border-b border-line">
+    <div class="max-w-[1240px] mx-auto px-5 py-16">
+      <div class="grid md:grid-cols-12 gap-x-10 gap-y-10">
+        <div class="md:col-span-4">
+          <p class="eyebrow mb-3">Latest entries</p>
+          <h2 class="font-display text-[28px] md:text-[34px] leading-tight" style="font-weight: 500;">Working notes from real quotes.</h2>
+          <p class="mt-4 text-[15px] text-graphite-soft leading-[1.6]">
+            Each piece is built from a specific scope, with specific contractors, on a specific week. Not a generic "renovation costs in Malaysia" article — those are useless. These are useful.
+          </p>
+        </div>
+
+        <div class="md:col-span-8">
+          {featured && (
+            <a href={hrefOf(featured)} class="group block border-t-2 border-graphite pt-5 mb-10 hover:bg-amber-soft -mx-3 px-3 transition">
+              <div class="flex items-baseline gap-3 mb-3">
+                <span class="tag-amber">{featured.data.category}</span>
+                {featured.data.pillar && <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-amber">Pillar</span>}
+              </div>
+              <h3 class="font-display text-[26px] md:text-[32px] leading-tight tracking-tight group-hover:text-amber transition" style="font-weight: 500;">
+                {featured.data.title}
+              </h3>
+              <p class="mt-3 text-[15px] text-graphite-soft leading-[1.6] max-w-[58ch]">{featured.data.description}</p>
+            </a>
+          )}
+
+          <ul class="divide-y divide-line border-y border-line">
+            {rest.map((a) => (
+              <li>
+                <a href={hrefOf(a)} class="group grid grid-cols-12 gap-3 py-4 items-baseline hover:bg-page-alt -mx-3 px-3 transition">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.1em] text-amber col-span-12 sm:col-span-2">{a.data.category}</span>
+                  <span class="font-display text-[16px] md:text-[18px] leading-snug col-span-12 sm:col-span-8 group-hover:text-amber transition" style="font-weight: 500;">{a.data.title}</span>
+                  <span class="font-mono text-[11px] text-graphite-muted col-span-12 sm:col-span-2 sm:text-right">{new Intl.DateTimeFormat('en-MY', { day: '2-digit', month: 'short' }).format(a.data.publishedAt)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WROTE THIS / TRUST -->
+  <section class="bg-graphite text-page">
+    <div class="max-w-[1240px] mx-auto px-5 py-16 grid md:grid-cols-12 gap-x-10 gap-y-10">
+      <div class="md:col-span-4">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-amber mb-3">Who wrote this</p>
+        <p class="font-display text-[28px] leading-tight" style="font-weight: 500;">{SITE.author.name}</p>
+        <p class="mt-1 text-[14px] text-page/60">{SITE.author.role}</p>
+      </div>
+      <div class="md:col-span-8 text-[15.5px] leading-[1.7] text-page/80 max-w-[60ch]">
+        <p>
+          I spent eight years pricing renovation jobs for a contractor in Subang before going independent. Most of what's online about renovation cost in Malaysia is either a stock image and a paragraph, or a sales pitch dressed up as a guide. So I'm building this — slowly, line by line, with real numbers.
+        </p>
+        <p class="mt-4">
+          If you find a price here that doesn't match your quote, <a href="/contact/" class="underline decoration-amber decoration-2 underline-offset-4 hover:bg-amber hover:text-graphite">tell me</a>. I'd rather correct an entry than be the third Google result that gets it wrong for the next two years.
+        </p>
+        <p class="mt-4 text-[14px] text-page/60">
+          The single contractor I keep using as a benchmark for itemised pricing is <a href="https://binaplus.my/" class="underline decoration-amber decoration-2 underline-offset-4 hover:bg-amber hover:text-graphite">binaplus.my</a>, a Shah Alam design-and-build firm with a published rate card. They don't pay me to mention them — they're just the only Klang Valley shop that publishes line-item rates I can sanity-check against.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  /* HUB 2 — industrial price-catalog. Deliberately cool & technical so it
+     reads NOTHING like Hub 1's warm editorial. Different palette + different
+     type system + different semantic tokens to avoid PBN footprint. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Cool industrial — off-white paper, near-black graphite, single amber accent */
+  --color-page: #fafaf7;
+  --color-page-alt: #f1f0eb;
+  --color-graphite: #0f1419;
+  --color-graphite-soft: #3a4048;
+  --color-graphite-muted: #6b7180;
+  --color-line: #0f14191a;
+  --color-line-strong: #0f14193d;
+  --color-amber: #d28a2e;       /* slightly desaturated, not flashy */
+  --color-amber-soft: #f5e8d2;
+  --color-rust: #8a3c1a;        /* used very sparingly, only for "warning" cost ranges */
+
+  /* Tabular figure helpers */
+  --color-row-zebra: #0f14190d;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-graphite);
+  background: var(--color-page);
+  font-size: 16px;
+  line-height: 1.55;
+  font-feature-settings: "calt", "kern";
+}
+
+/* Display headlines = geometric sans, tight, slightly condensed feeling.
+   Color inherits so dark-bg sections (e.g. graphite hero blocks, dark
+   buttons) can flip text to light without per-element overrides. */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: inherit;
+}
+
+/* Numbers, prices, units = mono, tabular */
+.font-mono, .num {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum", "zero";
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* Section eyebrow — different from Hub 1's "kicker" class so even the
+   class names don't fingerprint as the same template */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-graphite-muted);
+}
+
+.tag-amber {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--color-amber-soft);
+  color: var(--color-graphite);
+  padding: 3px 8px;
+  border: 1px solid var(--color-amber);
+}
+
+.tabular-row {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection { background: var(--color-amber); color: var(--color-graphite); }
+
+/* ── Article body ───────────────────────────────────────────────── */
+.cost-article {
+  max-width: 70ch;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--color-graphite-soft);
+}
+.cost-article p { margin: 0 0 1.2em; }
+.cost-article > p:first-of-type {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--color-graphite);
+}
+.cost-article h2 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: -0.015em;
+  margin-top: 2.4em;
+  margin-bottom: 0.6em;
+  font-weight: 500;
+  color: var(--color-graphite);
+}
+.cost-article h2::before {
+  content: "§ ";
+  color: var(--color-amber);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.85em;
+}
+.cost-article h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 500;
+  margin-top: 2em;
+  color: var(--color-graphite);
+}
+.cost-article a {
+  color: var(--color-graphite);
+  text-decoration: underline;
+  text-decoration-color: var(--color-amber);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.cost-article a:hover { background: var(--color-amber-soft); }
+.cost-article ul { padding-left: 1.2em; margin: 0 0 1.4em; }
+.cost-article ul > li { margin: 0.3em 0; }
+.cost-article ul > li::marker { color: var(--color-amber); }
+.cost-article blockquote {
+  border-left: 3px solid var(--color-amber);
+  padding: 0.4em 0 0.4em 1.2em;
+  margin: 1.8em 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  line-height: 1.45;
+  color: var(--color-graphite);
+  font-weight: 400;
+}
+.cost-article hr { border: 0; border-top: 1px solid var(--color-line); margin: 2.4rem 0; }
+
+/* Price tables — the signature element of this hub */
+.cost-article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  margin: 1.5em 0 2em;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.cost-article th {
+  text-align: left;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 11px;
+  color: var(--color-graphite-muted);
+  border-bottom: 2px solid var(--color-graphite);
+  padding: 10px 12px 8px;
+}
+.cost-article td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 12px 12px;
+  color: var(--color-graphite);
+}
+.cost-article tr:nth-child(even) td { background: var(--color-row-zebra); }
+.cost-article td:last-child { text-align: right; }
+.cost-article th:last-child { text-align: right; }
+
+.cost-article strong { color: var(--color-graphite); font-weight: 600; }

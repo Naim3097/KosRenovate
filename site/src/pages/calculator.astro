@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { BENCHMARK } from '../lib/site';
+
+const title = 'Renovation Cost Calculator — Malaysia 2026';
+const description = 'Free cost estimator for renovating a house, condo, kitchen, or bathroom in Malaysia. Built by a quantity surveyor. No email gate.';
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'Estimate your renovation cost in Malaysia',
+  step: [
+    { '@type': 'HowToStep', position: 1, name: 'Pick your property type' },
+    { '@type': 'HowToStep', position: 2, name: 'Pick the rooms in scope' },
+    { '@type': 'HowToStep', position: 3, name: 'Adjust the finish quality' },
+    { '@type': 'HowToStep', position: 4, name: 'See estimated range and breakdown' },
+  ],
+};
+
+// Static base rates per category (MYR). Calculator math is on the client.
+const types = [
+  { id: 'condo',   label: 'Kondo / apartment',     base: 75000,  scopeNote: '1,000 sqft baseline' },
+  { id: 'terrace1',label: 'Teres setingkat',        base: 90000,  scopeNote: '1,400 sqft baseline' },
+  { id: 'terrace2',label: 'Teres dua tingkat',      base: 150000, scopeNote: '2,200 sqft baseline' },
+  { id: 'semid',   label: 'Semi-D',                 base: 280000, scopeNote: '3,000 sqft baseline' },
+  { id: 'bungalow',label: 'Bungalow',               base: 420000, scopeNote: '4,500+ sqft baseline' },
+];
+
+const rooms = [
+  { id: 'kitchen', label: 'Kitchen (kabinet penuh)', cost: 28000 },
+  { id: 'bath1',   label: 'Bilik air ×1',            cost: 12000 },
+  { id: 'bath2',   label: 'Bilik air ×2',            cost: 22000 },
+  { id: 'bath3',   label: 'Bilik air ×3',            cost: 30000 },
+  { id: 'wardrobe',label: 'Wardrobe master',         cost: 8000 },
+  { id: 'flooring',label: 'New flooring whole house',cost: 25000 },
+  { id: 'rewire',  label: 'Full rewire + CU',        cost: 14000 },
+  { id: 'paint',   label: 'Repaint inside + outside',cost: 9000 },
+  { id: 'aircon',  label: 'Aircon piping + 4 units', cost: 12000 },
+];
+
+const finishes = [
+  { id: 'budget',  label: 'Budget',   mult: 0.78 },
+  { id: 'mid',     label: 'Standard', mult: 1.0 },
+  { id: 'premium', label: 'Premium',  mult: 1.45 },
+];
+---
+<BaseLayout title={title} description={description}>
+  <JsonLd data={howToSchema} />
+
+  <section class="border-b border-graphite">
+    <div class="max-w-[1240px] mx-auto px-5 py-12 md:py-16 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-8">
+        <p class="eyebrow mb-4">Tool · Free · No email</p>
+        <h1 class="font-display text-[36px] sm:text-[48px] md:text-[60px] leading-[1.02] tracking-tight" style="font-weight: 600;">
+          Renovation cost <span class="text-amber">calculator</span>.
+        </h1>
+        <p class="mt-5 text-[17px] text-graphite-soft leading-[1.55] max-w-[58ch]">
+          Pick your property type, the rooms in scope, and the finish you want. The numbers are baseline ranges from real Klang Valley quotes — useful for sanity-checking a contractor's pitch before you sign anything.
+        </p>
+      </div>
+      <aside class="md:col-span-4 md:border-l md:border-line md:pl-8">
+        <p class="eyebrow mb-3">Honest disclaimer</p>
+        <p class="text-[14px] text-graphite-soft leading-[1.55]">
+          This is a sanity check, not a quote. Real numbers depend on your unit's condition, location, and what surprises hide behind the walls. Carry ±20% in your head while reading the result.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="border-b border-line">
+    <div class="max-w-[1240px] mx-auto px-5 py-12">
+      <form id="calc" class="grid md:grid-cols-12 gap-10">
+
+        <!-- Step 1 -->
+        <div class="md:col-span-7 space-y-10">
+          <fieldset>
+            <legend class="eyebrow mb-4">Step 01 · Property type</legend>
+            <div class="grid sm:grid-cols-2 gap-3">
+              {types.map((t, i) => (
+                <label class="block border border-line p-4 cursor-pointer hover:border-graphite has-checked:border-graphite has-checked:bg-amber-soft transition">
+                  <input type="radio" name="type" value={t.base} data-label={t.label} class="sr-only peer" checked={i === 2} />
+                  <span class="block font-display text-[16px]" style="font-weight: 500;">{t.label}</span>
+                  <span class="block font-mono text-[11px] text-graphite-muted mt-1">{t.scopeNote}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="eyebrow mb-4">Step 02 · Rooms / scope</legend>
+            <div class="grid sm:grid-cols-2 gap-2">
+              {rooms.map((r) => (
+                <label class="flex items-center justify-between gap-3 border border-line px-4 py-3 cursor-pointer hover:border-graphite has-checked:border-graphite has-checked:bg-amber-soft transition">
+                  <span class="flex items-center gap-3">
+                    <input type="checkbox" name="room" value={r.cost} data-label={r.label} class="accent-amber" />
+                    <span class="text-[14px]">{r.label}</span>
+                  </span>
+                  <span class="font-mono text-[12px] text-graphite-muted">+ RM {r.cost.toLocaleString()}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="eyebrow mb-4">Step 03 · Finish quality</legend>
+            <div class="grid grid-cols-3 gap-2">
+              {finishes.map((f, i) => (
+                <label class="block text-center border border-line p-4 cursor-pointer hover:border-graphite has-checked:border-graphite has-checked:bg-amber-soft transition">
+                  <input type="radio" name="finish" value={f.mult} data-label={f.label} class="sr-only peer" checked={i === 1} />
+                  <span class="block font-display text-[16px]" style="font-weight: 500;">{f.label}</span>
+                  <span class="block font-mono text-[11px] text-graphite-muted mt-1">×{f.mult}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Result -->
+        <aside class="md:col-span-5">
+          <div class="md:sticky md:top-6 border-2 border-graphite">
+            <header class="flex items-center justify-between border-b-2 border-graphite px-5 py-3">
+              <p class="eyebrow">Estimate · Live</p>
+              <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-graphite-muted">±20%</p>
+            </header>
+            <div class="p-5">
+              <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-graphite-muted mb-2">Range</p>
+              <p class="font-mono num text-[34px] md:text-[42px] leading-none text-graphite" style="font-weight: 500;">
+                <span id="lowOut">RM 124,000</span>
+              </p>
+              <p class="font-mono text-[14px] text-graphite-muted mt-1">to <span id="highOut">RM 186,000</span></p>
+
+              <div class="mt-6 border-t border-line pt-5">
+                <p class="eyebrow mb-3">Breakdown</p>
+                <ul id="breakdown" class="font-mono text-[12.5px] text-graphite-soft space-y-1.5 max-h-[180px] overflow-y-auto"></ul>
+              </div>
+            </div>
+            <footer class="border-t-2 border-graphite p-5 bg-page-alt">
+              <p class="text-[13px] text-graphite-soft leading-[1.55] mb-4">
+                Want a real itemised quote? Send your floor plan to <a href={BENCHMARK.url} class="underline decoration-amber decoration-2 underline-offset-4">{BENCHMARK.name}</a> — Shah Alam contractor, free site visit within 30km.
+              </p>
+              <a href={BENCHMARK.whatsapp} rel="nofollow noopener" class="block text-center bg-graphite text-page py-3 hover:bg-amber hover:text-graphite transition font-mono text-[12px] uppercase tracking-[0.14em]">
+                → WhatsApp Najiha for a real quote
+              </a>
+            </footer>
+          </div>
+        </aside>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('calc');
+      if (!form) return;
+      const lowOut = document.getElementById('lowOut');
+      const highOut = document.getElementById('highOut');
+      const breakdown = document.getElementById('breakdown');
+      const fmt = (n) => 'RM ' + Math.round(n / 1000) * 1000 + ''.padStart(0);
+      const money = (n) => 'RM ' + Math.round(n / 1000).toLocaleString() + ',000';
+
+      function recalc() {
+        const fd = new FormData(form);
+        const base = parseFloat(fd.get('type')) || 0;
+        const baseLabel = form.querySelector('input[name="type"]:checked')?.dataset.label ?? '';
+        const mult = parseFloat(fd.get('finish')) || 1;
+        const finishLabel = form.querySelector('input[name="finish"]:checked')?.dataset.label ?? '';
+
+        let rooms = 0;
+        const roomLines = [];
+        form.querySelectorAll('input[name="room"]:checked').forEach((el) => {
+          const v = parseFloat(el.value) || 0;
+          rooms += v;
+          roomLines.push({ label: el.dataset.label, v });
+        });
+
+        const subtotal = (base + rooms) * mult;
+        const low = subtotal * 0.85;
+        const high = subtotal * 1.15;
+
+        lowOut.textContent = money(low);
+        highOut.textContent = money(high);
+
+        const lines = [`<li class="flex justify-between"><span>${baseLabel}</span><span>${money(base)}</span></li>`];
+        roomLines.forEach((r) => lines.push(`<li class="flex justify-between text-graphite-muted"><span>+ ${r.label}</span><span>+${money(r.v)}</span></li>`));
+        lines.push(`<li class="flex justify-between border-t border-line pt-1.5 mt-1.5 text-graphite"><span>× ${finishLabel} finish</span><span>×${mult}</span></li>`);
+        breakdown.innerHTML = lines.join('');
+      }
+
+      form.addEventListener('change', recalc);
+      recalc();
+    })();
+  </script>
+</BaseLayout>

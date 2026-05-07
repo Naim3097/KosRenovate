@@ -1,0 +1,27 @@
+---
+export interface Props {
+  faqs: Array<{ q: string; a: string }>;
+  heading?: string;
+}
+const { faqs, heading = 'Soalan lazim' } = Astro.props;
+---
+{faqs.length > 0 && (
+  <section class="not-prose my-14">
+    <p class="eyebrow mb-3">FAQ</p>
+    <h2 class="font-display text-[24px] md:text-[28px] mb-6" style="font-weight: 500;">{heading}</h2>
+    <div class="border-t border-graphite">
+      {faqs.map((f, i) => (
+        <details class="group border-b border-line">
+          <summary class="flex items-baseline gap-5 py-5 cursor-pointer list-none">
+            <span class="font-mono text-[11px] tracking-[0.08em] text-amber pt-1">{String(i + 1).padStart(2, '0')}</span>
+            <span class="flex-1 font-display text-[17px] leading-snug" style="font-weight: 500;">{f.q}</span>
+            <span class="font-mono text-graphite-muted group-open:text-amber transition pt-1">+</span>
+          </summary>
+          <div class="pb-6 pl-9 pr-9 text-[15px] leading-[1.65] text-graphite-soft">
+            {f.a}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
