@@ -18,6 +18,10 @@ const articles = defineCollection({
     includeBenchmark: z.boolean().default(true),
     translationOf: z.string().optional(),
     draft: z.boolean().default(false),
+    // Unsplash photo ID (e.g. 'photo-1556909114-...') OR full image URL
+    heroUrl: z.string().optional(),
+    heroAlt: z.string().optional(),
+    heroCredit: z.string().optional(),
   }),
 });
 

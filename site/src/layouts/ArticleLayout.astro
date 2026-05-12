@@ -24,6 +24,9 @@ export interface Props {
     tags: string[];
     faqs: Array<{ q: string; a: string }>;
     includeBenchmark: boolean;
+    heroUrl?: string;
+    heroAlt?: string;
+    heroCredit?: string;
   };
   slug: string;
   alternates?: Array<{ locale: 'ms' | 'en'; href: string }>;
@@ -55,6 +58,13 @@ const updatedFmt = data.updatedAt
   ? new Intl.DateTimeFormat(data.locale === 'en' ? 'en-MY' : 'ms-MY', {
       day: 'numeric', month: 'short', year: 'numeric',
     }).format(data.updatedAt)
+  : null;
+
+const hero = data.heroUrl
+  ? (data.heroUrl.startsWith('http') ? data.heroUrl : `https://images.unsplash.com/${data.heroUrl}?auto=format&fit=crop&w=1600&q=80`)
+  : null;
+const heroMobile = data.heroUrl
+  ? (data.heroUrl.startsWith('http') ? data.heroUrl : `https://images.unsplash.com/${data.heroUrl}?auto=format&fit=crop&w=900&q=70`)
   : null;
 ---
 <BaseLayout
@@ -102,6 +112,26 @@ const updatedFmt = data.updatedAt
         </dl>
       </aside>
     </header>
+
+    {hero && (
+      <figure class="not-prose mt-10">
+        <picture>
+          <source media="(max-width: 640px)" srcset={heroMobile!} />
+          <img
+            src={hero}
+            alt={data.heroAlt ?? data.title}
+            class="w-full h-[220px] sm:h-[320px] md:h-[440px] object-cover border border-line"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+        {data.heroCredit && (
+          <figcaption class="mt-2 text-[11px] font-mono uppercase tracking-[0.14em] text-graphite-muted">
+            Photo — {data.heroCredit}
+          </figcaption>
+        )}
+      </figure>
+    )}
 
     <div class="grid md:grid-cols-12 gap-10 py-12">
       <div class="md:col-span-8">

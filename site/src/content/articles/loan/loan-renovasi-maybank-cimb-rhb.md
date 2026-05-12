@@ -1,6 +1,9 @@
 ---
 title: "Loan Renovasi Maybank vs CIMB vs RHB (2026)"
 description: "Bandingkan pinjaman renovasi bank Malaysia 2026 — kadar, jumlah maksimum, tenor, dokumen. Data dari pegawai kredit yang aktif process."
+heroUrl: "photo-1600585154340-be6161a56a0c"
+heroAlt: "Perancangan loan renovasi — interior planning"
+heroCredit: "Unsplash"
 locale: ms
 category: loan
 pillar: true

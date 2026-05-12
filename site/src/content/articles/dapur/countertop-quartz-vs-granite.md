@@ -1,6 +1,9 @@
 ---
 title: "Countertop Dapur — Quartz vs Granite vs Solid Surface"
 description: "Bandingkan harga, ketahanan, dan maintenance countertop dapur di Malaysia 2026 — quartz, granite, solid surface, marble."
+heroUrl: "photo-1600210492486-724fe5c67fb0"
+heroAlt: "Countertop dapur — quartz vs granite Klang Valley"
+heroCredit: "Unsplash"
 locale: ms
 category: dapur
 pillar: false

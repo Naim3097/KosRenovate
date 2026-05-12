@@ -1,6 +1,9 @@
 ---
 title: "Kos Renovate Semi-D di Klang Valley (2026)"
 description: "Berapa kos renovate semi-D 3,000 sqft di Selangor? Breakdown lengkap dengan extension, landscape, dan finishing premium."
+heroUrl: "photo-1600607687939-ce8a6c25118c"
+heroAlt: "Semi-D di Setia Alam — fasad selepas renovasi"
+heroCredit: "Unsplash"
 locale: ms
 category: cost
 pillar: false

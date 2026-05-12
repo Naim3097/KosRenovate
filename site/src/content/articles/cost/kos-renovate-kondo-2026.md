@@ -1,6 +1,9 @@
 ---
 title: "Kos Renovate Kondo di Klang Valley (Index 2026)"
 description: "Berapa kos renovate kondo 1,000 sqft di KL? Breakdown lengkap untuk dapur, bilik air, lantai — dengan harga sebenar dari quote Q2 2026."
+heroUrl: "photo-1600573472550-8090b5e0745e"
+heroAlt: "Kondo renovasi — interior unit Kuala Lumpur"
+heroCredit: "Unsplash"
 locale: ms
 category: cost
 pillar: true

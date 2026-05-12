@@ -1,6 +1,9 @@
 ---
 title: "Kos Renovate Rumah Teres di Malaysia (Index 2026)"
 description: "Berapa kos sebenar untuk renovate rumah teres di Klang Valley pada 2026? Breakdown line by line untuk teres setingkat dan dua tingkat — dari quote sebenar."
+heroUrl: "photo-1600566753190-17f0baa2a6c3"
+heroAlt: "Rumah teres dua tingkat di Subang"
+heroCredit: "Unsplash"
 locale: ms
 category: cost
 pillar: true

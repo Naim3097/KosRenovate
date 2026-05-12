@@ -1,6 +1,9 @@
 ---
 title: "Kos Renovate Bilik Air di Malaysia (2026)"
 description: "Breakdown harga renovate bilik air — waterproofing, tile, sanitary ware, plumbing. Quote sebenar dari Klang Valley Q2 2026."
+heroUrl: "photo-1600210492486-724fe5c67fb0"
+heroAlt: "Bilik air renovasi — wet area Klang Valley"
+heroCredit: "Unsplash"
 locale: ms
 category: bilik-air
 pillar: true
