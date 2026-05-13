@@ -2,7 +2,7 @@
 title: "Kabinet Dapur di Malaysia — Harga per Linear Foot (2026)"
 description: "Breakdown harga kabinet dapur per linear foot di Malaysia 2026 — plywood, melamine, solid timber. Quote sebenar dari fabricator Klang Valley."
 heroUrl: "photo-1600210492486-724fe5c67fb0"
-heroAlt: "Kabinet dapur lengkap — Bandar Kinrara"
+heroAlt: "Kabinet dapur lengkap — contoh kitchen Malaysia, foto stok"
 heroCredit: "Unsplash"
 locale: ms
 category: dapur

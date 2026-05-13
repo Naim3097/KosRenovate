@@ -2,7 +2,7 @@
 title: "Hidden Costs Renovasi Yang Selalu Terlepas Pandang"
 description: "12 kos tersembunyi dalam renovasi rumah Malaysia yang kontraktor selalu under-quote — permits, disposal, MEP upgrade, dan lain-lain."
 heroUrl: "photo-1600585154340-be6161a56a0c"
-heroAlt: "Interior rumah Malaysia — hidden cost survey"
+heroAlt: "Interior rumah Malaysia — ilustrasi kos renovation"
 heroCredit: "Unsplash"
 locale: ms
 category: hidden-costs
