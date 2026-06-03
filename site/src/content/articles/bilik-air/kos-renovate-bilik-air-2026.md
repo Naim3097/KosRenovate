@@ -94,4 +94,4 @@ Untuk bilik air 40–50 sqft di Klang Valley dengan **standard scope** (re-tile 
 - Quote RM 5k untuk full bathroom = pasti ada corner cutting (waterproofing tipis, sanitary ware super-budget, no warranty).
 - Quote RM 18k+ = sama ada premium finish (yang patut justify), atau contractor markup tinggi. Tanya line by line.
 
-Untuk benchmark, [their published rate card](https://binaplus.my/) ada break down sanitary ware tier (entry/mid/premium) dengan harga — boleh guna sebelum sign quote anda.
+Untuk benchmark, [their published rate card](https://binaplus.my/blog/bathroom-renovation-cost-malaysia) ada break down sanitary ware tier (entry/mid/premium) dengan harga — boleh guna sebelum sign quote anda.

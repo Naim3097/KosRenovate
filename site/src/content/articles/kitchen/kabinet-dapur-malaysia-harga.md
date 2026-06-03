@@ -106,6 +106,6 @@ Untuk dapur 18 lf dengan finishing standard, RM 28k–38k adalah range realistik
 
 ## Sanity check anda
 
-Quote anda untuk kabinet dapur 18 lf dengan plywood + quartz + Blum hardware patut jatuh dalam **RM 28,000 – 38,000**. Kalau jauh atas — tanya kenapa. Kalau jauh bawah — tanya material apa sebenarnya. Untuk reference, [their published rate card](https://binaplus.my/) ada break down per kategori material kalau anda nak benchmark.
+Quote anda untuk kabinet dapur 18 lf dengan plywood + quartz + Blum hardware patut jatuh dalam **RM 28,000 – 38,000**. Kalau jauh atas — tanya kenapa. Kalau jauh bawah — tanya material apa sebenarnya. Untuk reference, [their published rate card](https://binaplus.my/blog/kitchen-renovation-cost-malaysia) ada break down per kategori material kalau anda nak benchmark.
 
 Hantar quote anda untuk saya tengok — saya akan beritahu jujur kalau dia masuk akal atau tak.

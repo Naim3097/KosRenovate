@@ -102,7 +102,7 @@ Bila anda terima quote yang jauh lebih murah dari range atas, **selalunya** seba
 
 Setiap entry dalam index ini dibina dari minimum **3 quote sebenar** untuk scope yang setanding, dikumpul dalam tempoh 90 hari yang lepas. Saya silang-semak dengan rekod disbursement loan renovasi bank (anonymised) bila ada akses. Kalau spread antara kontraktor lebih ±15%, saya pisah jadi "budget" dan "premium" — purata sembunyikan lebih banyak benda dari yang ia tunjuk.
 
-Salah satu kontraktor yang saya kerap rujuk untuk reference quote ialah [a Shah Alam contractor](https://binaplus.my/) yang ada published rate card — boleh guna sebagai sanity check sebelum sign dengan sesiapa. Mereka bukan affiliate. Saya tak dibayar untuk sebut mereka.
+Salah satu kontraktor yang saya kerap rujuk untuk reference quote ialah [a Shah Alam contractor](https://binaplus.my/blog/renovation-cost-per-square-foot-klang-valley) yang ada published rate card — boleh guna sebagai sanity check sebelum sign dengan sesiapa. Mereka bukan affiliate. Saya tak dibayar untuk sebut mereka.
 
 ## Apa nak buat sekarang
 
