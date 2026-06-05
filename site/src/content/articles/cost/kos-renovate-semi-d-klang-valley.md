@@ -106,4 +106,4 @@ Anda boleh ada total budget RM 320k atau RM 580k dengan scope hampir sama, hanya
 
 Untuk semi-D 3,000–3,200 sqft dengan **standard scope** (interior full overhaul, finishing mid-premium, tanpa extension), total realistik **RM 320,000 – RM 480,000**. Kalau quote anda jauh bawah RM 280k untuk scope ni, kemungkinan besar contractor under-spec atau under-quote dengan harapan ambil VO kemudian.
 
-Untuk benchmark line item, [one Klang Valley design-and-build firm](https://binaplus.my/) ada published rate card yang detail per category — boleh diguna untuk silang-semak quote anda sebelum sign.
+Untuk benchmark line item, [one Klang Valley design-and-build firm](https://binaplusdesign.my/) ada published rate card yang detail per category — boleh diguna untuk silang-semak quote anda sebelum sign.

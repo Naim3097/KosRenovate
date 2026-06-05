@@ -80,4 +80,4 @@ Quote ni dari kontraktor pertengahan — bukan termurah, bukan termahal. Klien b
 3. **Confirm contractor pernah kerja di kondo anda.** Kalau dah biasa dengan loading bay, lift booking, security access — separuh masalah dah solved.
 4. **Pastikan ada PM (project manager) di sisi contractor.** Untuk job kondo, PM lebih kritikal dari rumah teres. Banyak coordination dengan management.
 
-Kalau anda nak benchmark, [a Shah Alam contractor](https://binaplus.my/) yang kerap ambil kondo job di Subang/Mont Kiara/Sentul ada published rate card yang boleh diguna untuk silang-semak quote anda.
+Kalau anda nak benchmark, [a Shah Alam contractor](https://binaplusdesign.my/) yang kerap ambil kondo job di Subang/Mont Kiara/Sentul ada published rate card yang boleh diguna untuk silang-semak quote anda.

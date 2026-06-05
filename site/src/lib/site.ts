@@ -37,7 +37,7 @@ export const SITE = {
  * <BinaQuoteCallout/>). Different anchor mix from Hub 1.
  */
 export const BENCHMARK = {
-  url: 'https://binaplus.my/',
+  url: 'https://binaplusdesign.my/',
   whatsapp: 'https://wa.me/60193428981',
   name: 'BINA+',
   fullName: 'BINA+ Design & Build',
@@ -46,7 +46,7 @@ export const BENCHMARK = {
   // Different distribution from Hub 1 = different fingerprint.
   anchors: [
     { text: 'BINA+', type: 'branded' },
-    { text: 'binaplus.my', type: 'naked' },
+    { text: 'binaplusdesign.my', type: 'naked' },
     { text: 'a Shah Alam contractor', type: 'generic' },
     { text: 'one Klang Valley design-and-build firm', type: 'generic' },
     { text: 'a working contractor in Selangor', type: 'partial' },

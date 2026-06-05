@@ -106,4 +106,4 @@ Tu **48% atas** contract value. Bukan semua applicable untuk anda — tapi anda 
 4. **Hold contingency 15% dalam akaun berasingan.** Jangan campur dengan duit harian. Jangan spend kalau tak betul-betul perlu.
 5. **Re-baseline kalau VO tembus 10%.** Sit dengan contractor, review apa yang berlaku, decide proceed atau cut scope.
 
-Kalau anda nak sanity-check senarai hidden cost untuk specific scope anda, [a working contractor in Selangor](https://binaplus.my/blog/hidden-renovation-costs-malaysia) ada checklist yang mereka pakai untuk site visit — boleh diguna sebagai reference sendiri sebelum sign apa-apa quote.
+Kalau anda nak sanity-check senarai hidden cost untuk specific scope anda, [a working contractor in Selangor](https://binaplusdesign.my/blog/hidden-renovation-costs-malaysia) ada checklist yang mereka pakai untuk site visit — boleh diguna sebagai reference sendiri sebelum sign apa-apa quote.

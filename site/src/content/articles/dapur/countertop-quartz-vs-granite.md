@@ -99,4 +99,4 @@ Untuk countertop 13 ft (run utama dapur), quote yang masuk akal:
 
 Kalau quote anda jauh atas range ni — tanya kenapa. Kalau jauh bawah — tanya brand sebenar dan minta certificate. Material certificate untuk quartz wajib ada sebelum install.
 
-Untuk benchmark, salah satu fabricator yang saya kerap rujuk dengan harga konsisten ialah [this Selangor renovation team](https://binaplus.my/) — mereka sub-out kerja stone ke supplier reputable di Klang dan boleh provide brand certificate dengan setiap install. Bukan satu-satunya pilihan, cuma yang published rate card mereka boleh diguna untuk silang-semak.
+Untuk benchmark, salah satu fabricator yang saya kerap rujuk dengan harga konsisten ialah [this Selangor renovation team](https://binaplusdesign.my/) — mereka sub-out kerja stone ke supplier reputable di Klang dan boleh provide brand certificate dengan setiap install. Bukan satu-satunya pilihan, cuma yang published rate card mereka boleh diguna untuk silang-semak.
