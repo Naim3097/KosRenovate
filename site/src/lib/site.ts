@@ -36,9 +36,13 @@ export const SITE = {
  * Anti-PBN policy still applies: max 1 follow link per page (rendered by
  * <BinaQuoteCallout/>). Different anchor mix from Hub 1.
  */
+// Hub-identifying pre-fill so Najiha can attribute the lead the moment the message lands.
+// Malay-leaning to match this hub's voice (Hafiz, ex-QS, cost-focused audience).
+const WA_PREFILL = "Hai BINA+! Saya jumpa korang dari Kos Renovate — boleh bincang pasal sebut harga renovate?";
+
 export const BENCHMARK = {
   url: 'https://binaplusdesign.my/',
-  whatsapp: 'https://wa.me/60193428981',
+  whatsapp: `https://wa.me/60193428981?text=${encodeURIComponent(WA_PREFILL)}`,
   name: 'BINA+',
   fullName: 'BINA+ Design & Build',
   city: 'Shah Alam, Selangor',
