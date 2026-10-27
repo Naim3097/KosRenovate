@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import rehypeExternalLinks from 'rehype-external-links';
 
 export default defineConfig({
-  site: 'https://kosrenovate.my',
+  site: 'https://www.kosrenovasi.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
   // External links in markdown bodies = nofollow noopener.

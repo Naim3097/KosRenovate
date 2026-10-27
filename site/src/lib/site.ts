@@ -1,5 +1,5 @@
 /**
- * Site-wide constants for kosrenovate.my (Hub 2).
+ * Site-wide constants for www.kosrenovasi.com (Hub 2).
  *
  * Author persona is DELIBERATELY different from Hub 1 — different name,
  * different background, different LinkedIn. Anti-PBN: each hub has its
@@ -13,7 +13,7 @@ export const SITE = {
   name: 'Kos Renovate',
   tagline: 'Harga sebenar untuk renovate rumah di Malaysia.',
   taglineEn: 'Real renovation prices in Malaysia. Updated quarterly.',
-  url: 'https://kosrenovate.my',
+  url: 'https://www.kosrenovasi.com',
   defaultLocale: 'ms',
   locales: ['ms', 'en'] as const,
   author: {
